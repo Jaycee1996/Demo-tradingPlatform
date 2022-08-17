@@ -28,7 +28,7 @@ histSocket.onmessage = function(e){
     title.innerText = 'Latest Transactions';
     length = Object.keys(data).length;
     isNew = data["0"]["newHistory"]
-    is_complete = data["0"]["complete"]
+    is_complete = length && data["0"]["complete"]
 
     if(!is_complete || length == 0){
         return
@@ -40,7 +40,6 @@ histSocket.onmessage = function(e){
         }else if(res == 'sub'){
             page --;
         }
-        console.log('page', page);
         document.getElementById("paginationText").innerText = `${page}`;
 
         parent.innerHTML = ``;
@@ -137,7 +136,9 @@ function fillElems(data){
 }
 function updateCounters(){
     parent.childNodes.forEach(function(item, index){
-        item.firstChild.innerText = index + 1;
+        if (item.firstChild){
+            item.firstChild.innerText = index + 1;
+        }
     })
 }
 function pagination(){
